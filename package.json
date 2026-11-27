@@ -1,0 +1,16 @@
+{
+  "name": "self-storage-lien-late-fee-calc",
+  "version": "1.0.0",
+  "description": "Cent-exact self-storage delinquency ledger, late-fee limits, and lien timeline planning.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shihaowei49-cloud/self-storage-lien-late-fee-calc.git"
+  },
+  "homepage": "https://shihaowei49-cloud.github.io/self-storage-lien-late-fee-calc/"
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Model a self-storage late fee, replay a partial payment, and calculate lien notice and auction milestones.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Self-storage delinquency calculator</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="source" href="https://github.com/shihaowei49-cloud/self-storage-lien-late-fee-calc">GitHub source</a>
+      <h1>Self-storage<br>delinquency calculator</h1>
+      <p class="intro">Replay a unit ledger and see how the payment cutoff, lien notice, and publication dates affect the projected auction date.</p>
+    </header>
+    <div class="workspace">
+      <form id="case">
+        <h2>Unit and payment</h2>
+        <div class="fields">
+          <label>State fee policy <select name="state"><option value="FL">Florida safe harbor</option><option value="WA">Washington safe harbor</option><option value="custom">Custom cap</option></select></label>
+          <label>Monthly rent (cents) <input name="monthlyRentCents" type="number" min="0" step="1" value="15002" required></label>
+          <label>Due date <input name="dueDate" type="date" value="2026-10-31" required></label>
+          <label>As-of date <input name="asOfDate" type="date" value="2026-11-08" required></label>
+          <label>Grace days <input name="graceDays" type="number" min="0" step="1" value="5" required></label>
+          <label>Requested fee (cents) <input name="requestedLateFeeCents" type="number" min="0" step="1" value="3250" required></label>
+          <label>Opening balance (cents) <input name="openingBalanceCents" type="number" step="1" value="0" required></label>
+          <label>Payment (cents) <input name="paymentCents" type="number" min="0" step="1" value="5001" required></label>
+          <label>Payment date <input name="paymentDate" type="date" value="2026-11-05" required></label>
+        </div>
+        <div id="custom-policy" class="fields" hidden>
+          <label>Flat amount (cents) <input name="floorCents" type="number" min="0" step="1" value="2000"></label>
+          <label>Percentage (basis points) <input name="rateBps" type="number" min="0" max="10000" step="1" value="2000"></label>
+        </div>
+        <details>
+          <summary>Edit example lien timeline</summary>
+          <p class="hint">Offsets are calendar days. The prefilled timeline is illustrative. Enter the controlling wait periods and triggering dates for your case.</p>
+          <div class="fields">
+            <label>Due to default <input name="defaultDaysAfterDue" type="number" min="0" step="1" value="6" required></label>
+            <label>Default to overlock <input name="overlockDaysAfterDefault" type="number" min="0" step="1" value="1" required></label>
+            <label>Default to notice <input name="noticeDaysAfterDefault" type="number" min="0" step="1" value="7" required></label>
+            <label>Notice to cure deadline <input name="noticeCureDays" type="number" min="0" step="1" value="14" required></label>
+            <label>Cure deadline to first ad <input name="advertisementDaysAfterCure" type="number" min="1" step="1" value="1" required></label>
+            <label>Number of ads <input name="advertisementCount" type="number" min="1" max="365" step="1" value="2" required></label>
+            <label>Days between ads <input name="advertisementIntervalDays" type="number" min="0" step="1" value="7" required></label>
+            <label>First ad to auction <input name="auctionDaysAfterFirstAdvertisement" type="number" min="0" step="1" value="15" required></label>
+            <label>Last ad to auction <input name="auctionDaysAfterLastAdvertisement" type="number" min="0" step="1" value="3" required></label>
+            <label>Actual notice effective date <input name="noticeEffectiveDate" type="date"></label>
+            <label>Actual first ad date <input name="firstAdvertisementDate" type="date"></label>
+          </div>
+        </details>
+        <button type="submit">Calculate</button>
+        <p id="error" role="alert" hidden></p>
+      </form>
+      <section class="results" aria-labelledby="results-heading">
+        <h2 id="results-heading">Unit balance</h2>
+        <dl id="totals" class="metrics" aria-live="polite"></dl>
+        <h3>Ledger</h3>
+        <div class="table-scroll" tabindex="0" aria-label="Ledger">
+          <table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Posting</th><th scope="col">Change</th><th scope="col">Balance</th></tr></thead>
+            <tbody id="ledger"></tbody>
+          </table>
+        </div>
+        <h3>Projected milestones</h3>
+        <dl id="milestones" class="milestones"></dl>
+      </section>
+    </div>
+    <footer>
+      <nav aria-label="Related tools">
+        <a href="https://storagedelinq.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_7">StorageDelinqPack</a>
+        <a href="https://rentledger.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_7">RentLedgerPack</a>
+        <a href="./LICENSE">MIT license</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>
